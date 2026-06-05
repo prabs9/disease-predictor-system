@@ -1,0 +1,54 @@
+{%extends "layout.html"%}
+{%block content%}
+
+<section class="hero">
+    <h1>AI-Powered <span>Disease Prediction</span></h1>
+    <p>Get instant health insights using our advanced machine learning models. Early detection saves lives.</p>
+</section>
+
+<section class="disease-grid">
+    <div class="disease-card">
+        <div class="disease-icon">🩺</div>
+        <h3>Diabetes Prediction</h3>
+        <p>Analyze 8 key health indicators including glucose levels, BMI, and insulin to predict diabetes risk.</p>
+        <a href="{{ url_for('diabetes') }}" class="btn">
+            Start Analysis
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </a>
+    </div>
+    
+    <div class="disease-card">
+        <div class="disease-icon">❤️</div>
+        <h3>Heart Disease Prediction</h3>
+        <p>Evaluate 13 cardiovascular indicators including chest pain type, cholesterol, and ECG results.</p>
+        <a href="{{ url_for('heartdisease') }}" class="btn">
+            Start Analysis
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </a>
+    </div>
+    
+    <div class="disease-card">
+        <div class="disease-icon">🧠</div>
+        <h3>Parkinson's Prediction</h3>
+        <p>Analyze 22 voice measurements including MDVP frequency variations and shimmer values.</p>
+        <a href="{{ url_for('parkinsons') }}" class="btn">
+            Start Analysis
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </a>
+    </div>
+</section>
+
+<div class="disclaimer">
+    ⚠️ <strong>Disclaimer:</strong> This tool is for educational purposes only. Results are predictions, not medical diagnoses. Always consult a healthcare professional for medical advice.
+</div>
+
+{%endblock%}

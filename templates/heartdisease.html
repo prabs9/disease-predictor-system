@@ -1,0 +1,92 @@
+{%extends "layout.html"%}
+{%block content%}
+
+<div class="prediction-page">
+    <h1><span>Heart Disease</span> Prediction</h1>
+    
+    <form action="{{url_for('predictheartdisease')}}" method="post" class="prediction-form">
+        <legend>Enter Patient Details</legend>
+        
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="field1">Age</label>
+                <input type="number" step="any" id="field1" name="field1" placeholder="Age in years" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field2">Sex</label>
+                <input type="number" step="any" id="field2" name="field2" placeholder="0 = Female, 1 = Male" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field3">Chest Pain Type (cp)</label>
+                <input type="number" step="any" id="field3" name="field3" placeholder="0, 1, 2, or 3" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field4">Resting Blood Pressure (trestbps)</label>
+                <input type="number" step="any" id="field4" name="field4" placeholder="94-200 mm Hg" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field5">Cholesterol (chol)</label>
+                <input type="number" step="any" id="field5" name="field5" placeholder="126-564 mg/dL" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field6">Fasting Blood Sugar (fbs)</label>
+                <input type="number" step="any" id="field6" name="field6" placeholder="0 or 1 (>120 mg/dL = 1)" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field7">Resting ECG (restecg)</label>
+                <input type="number" step="any" id="field7" name="field7" placeholder="0, 1, or 2" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field8">Max Heart Rate (thalach)</label>
+                <input type="number" step="any" id="field8" name="field8" placeholder="71-202 bpm" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field9">Exercise Induced Angina (exang)</label>
+                <input type="number" step="any" id="field9" name="field9" placeholder="0 = No, 1 = Yes" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field10">ST Depression (oldpeak)</label>
+                <input type="number" step="any" id="field10" name="field10" placeholder="0-6.20" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field11">Slope of Peak Exercise ST</label>
+                <input type="number" step="any" id="field11" name="field11" placeholder="0, 1, or 2" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field12">Number of Major Vessels (ca)</label>
+                <input type="number" step="any" id="field12" name="field12" placeholder="0, 1, 2, 3, or 4" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field13">Thalassemia (thal)</label>
+                <input type="number" step="any" id="field13" name="field13" placeholder="0, 1, 2, or 3" required>
+            </div>
+        </div>
+        
+        <button type="submit" class="submit-btn">
+            Analyze
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </button>
+    </form>
+    
+    {% if output_text %}
+    <div class="result-display {% if 'has Heart Disease' in output_text %}result-positive{% else %}result-negative{% endif %}">
+        {{ output_text }}
+    </div>
+    {% endif %}
+</div>
+
+{%endblock%}

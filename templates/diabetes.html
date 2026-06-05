@@ -1,0 +1,67 @@
+{%extends "layout.html"%}
+{%block content%}
+
+<div class="prediction-page">
+    <h1><span>Diabetes</span> Prediction</h1>
+    
+    <form action="{{url_for('predictdiabetes')}}" method="post" class="prediction-form">
+        <legend>Enter Patient Details</legend>
+        
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="field1">Pregnancies</label>
+                <input type="number" step="any" id="field1" name="field1" placeholder="Number of pregnancies (0-17)" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field2">Glucose Level</label>
+                <input type="number" step="any" id="field2" name="field2" placeholder="Plasma glucose (0-199 mg/dL)" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field3">Blood Pressure</label>
+                <input type="number" step="any" id="field3" name="field3" placeholder="Diastolic BP (0-122 mm Hg)" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field4">Skin Thickness</label>
+                <input type="number" step="any" id="field4" name="field4" placeholder="Triceps fold (0-99 mm)" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field5">Insulin</label>
+                <input type="number" step="any" id="field5" name="field5" placeholder="2-Hour serum insulin (0-846 mu U/ml)" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field6">BMI</label>
+                <input type="number" step="any" id="field6" name="field6" placeholder="Body mass index (0-67 kg/m²)" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field7">Diabetes Pedigree Function</label>
+                <input type="number" step="any" id="field7" name="field7" placeholder="Genetic function (0.078-2.420)" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="field8">Age</label>
+                <input type="number" step="any" id="field8" name="field8" placeholder="Age in years" required>
+            </div>
+        </div>
+        
+        <button type="submit" class="submit-btn">
+            Analyze
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </button>
+    </form>
+    
+    {% if output_text %}
+    <div class="result-display {% if 'has Diabetes' in output_text %}result-positive{% else %}result-negative{% endif %}">
+        {{ output_text }}
+    </div>
+    {% endif %}
+</div>
+
+{%endblock%}
